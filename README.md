@@ -2,19 +2,18 @@
 
 Personal brand and agency site for Daive. Creator Product Scaling. Live at https://daivescales.vercel.app; every push to `main` publishes.
 
-One set of 700 3D blocks builds everything on the page and rebuilds itself as you scroll: the name, a controller, a build-fight tower, a play button, a product box, a crowd, a product page, a staircase, and the wall that goes up as someone fills in the application.
+Kept short on purpose: an opening screen, a short "who I am", and the questionnaire at `/apply` (link to it straight from a bio).
 
 | File | What it is |
 |---|---|
-| `index.html` | All the words, in order. Edit copy here |
+| `index.html` | All the words, and the seven questions |
 | `src/style.css` | Colours (top of the file), type, layout |
-| `src/shapes.js` | The shapes, block by block |
-| `src/world.js` | The 3D engine: where shapes sit (`PLACES`), how they change, light, background colours (`GROUND`) |
-| `src/main.js` | Scroll, navigation, which section shows which shape |
-| `src/boom.js` | The BOOMS section |
-| `src/form.js`, `api/apply.js` | The application and the function that saves it |
-| `public/work/` | Pictures and the clip in the work section |
+| `src/form.js`, `api/apply.js` | The questionnaire, and the function that saves an application |
+| `src/main.js` | Opening and closing the questionnaire, scroll |
+| `src/world.js`, `src/shapes.js` | The 3D blocks: DAIVE and the controller |
 | `supabase/migrations/` | The applications table |
+
+Adding or changing a question: edit it in `index.html`, its check in `src/form.js`, the list in `api/apply.js`, and the column in Supabase. The longer first version of the site is in the git history (commit `3ec5bcd`).
 
 ## Applications
 Saved in the Supabase project **daive**, table `applications`. Open it at supabase.com, Table Editor. Change `status` (new, contacted, booked, client, passed) to keep track. Visitors can only add rows; nobody can read them without your Supabase login.

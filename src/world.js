@@ -5,16 +5,12 @@ import * as S from './shapes.js';
 export const GROUND = { red: '#d40d1a', black: '#0a0a0b', light: '#e4e4e8' };
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const smooth = t => t * t * (3 - 2 * t);
-const N = 700, DEBRIS = 40;
+const N = 420, DEBRIS = 32;
 
 // Where each shape sits on screen: centre x, centre y, width, height, as fractions of the screen
 const PLACES = {
   word: { l: [0, .115, .9, .56], p: [0, .15, .84, .5] },
-  right: { l: [.215, -.01, .46, .72], p: [0, .17, .8, .42] },
-  left: { l: [-.215, -.01, .46, .72], p: [0, .17, .8, .42] },
-  centre: { l: [-.07, .105, .6, .54], p: [0, .13, .9, .44] },
-  form: { l: [.27, 0, .32, .66], p: [0, .335, .5, .2] },
-  foot: { l: [0, .06, .92, .6], p: [0, .13, .84, .5] },
+  right: { l: [.215, -.01, .46, .72], p: [0, .245, .74, .25] },
 };
 
 const VERT = `
@@ -78,13 +74,12 @@ export function createWorld(canvas, { still = false } = {}) {
   function bake(sh) {
     const it = sh.items.slice().sort((a, b) => (a.x - b.x) + (S.rnd() - .5) * 9), c = it.length;
     if (c > N) console.warn('too many blocks', c);
-    const o = { n: c, sh, pos: new Float32Array(N * 3), q: new Float32Array(N * 4), dim: new Float32Array(N * 3), col: new Float32Array(N * 3), g: new Float32Array(N), bob: new Float32Array(N), k: new Float32Array(N).fill(-1), up: new Float32Array(N), max: 0 };
+    const o = { n: c, sh, pos: new Float32Array(N * 3), q: new Float32Array(N * 4), dim: new Float32Array(N * 3), col: new Float32Array(N * 3), g: new Float32Array(N), up: new Float32Array(N) };
     let last = -1;
     for (let i = 0; i < N; i++) {
       const j = Math.floor(i * c / N), e = it[j], real = j !== last; last = j;
       o.pos.set([e.x, e.y, e.z], i * 3); o.q.set([e.q.x, e.q.y, e.q.z, e.q.w], i * 4); o.col.set(e.c, i * 3);
-      o.dim.set(real ? [e.w, e.h, e.d] : [0, 0, 0], i * 3); o.g[i] = e.g; o.bob[i] = e.b;
-      if (e.k !== null) { o.k[i] = e.k; o.max = Math.max(o.max, e.k + 1); }
+      o.dim.set(real ? [e.w, e.h, e.d] : [0, 0, 0], i * 3); o.g[i] = e.g;
       o.up[i] = clamp((e.y + sh.size[1] / 2) / sh.size[1]);
     }
     return o;
@@ -92,24 +87,24 @@ export function createWorld(canvas, { still = false } = {}) {
 
   let W = 1, H = 1, portrait = false, viewW = 1, viewH = 1, stops = [], cache = {};
   const make = {
-    word: () => S.word(portrait), foot: () => S.word(portrait), controller: S.controller, tower: S.tower, play: S.play, box: S.box, crowd: S.crowd, page: S.page, stairs: S.stairs, wall: S.wall,
+    word: () => S.word(portrait), controller: S.controller,
   };
   const shape = n => cache[n] ||= bake(make[n]());
 
   // per block randomness, the same for the whole visit
   const R = new Float32Array(N * 6); for (let i = 0; i < R.length; i++) R[i] = S.rnd();
   // the scatter everything flies in from
-  const scatter = bake({ size: [40, 24], items: Array.from({ length: N }, () => ({ x: (S.rnd() - .5) * 60, y: (S.rnd() - .5) * 34, z: 14 + S.rnd() * 50, w: .9, h: .9, d: .9, c: [.02, .02, .022], q: new THREE.Quaternion().random(), g: 0, b: 0, k: null })), rot: [0, 0, 0], sway: 0 });
+  const scatter = bake({ size: [40, 24], items: Array.from({ length: N }, () => ({ x: (S.rnd() - .5) * 60, y: (S.rnd() - .5) * 34, z: 14 + S.rnd() * 50, w: .9, h: .9, d: .9, c: [.02, .02, .022], q: new THREE.Quaternion().random(), g: 0 })), rot: [0, 0, 0], sway: 0 });
 
   const ptr = { x: 0, y: 0, tx: 0, ty: 0, on: 0, ton: 0 }, shocks = [];
-  const st = { at: 0, to: 0, intro: still ? 1 : 0, form: 0, formTo: 0, done: 0, doneTo: 0, vel: 0, lift: 0, on: true };
+  const st = { at: 0, to: 0, intro: still ? 1 : 0, vel: 0, lift: 0, on: true };
   const qA = new THREE.Quaternion(), qB = new THREE.Quaternion(), qa = new THREE.Quaternion(), qb = new THREE.Quaternion(), qs = new THREE.Quaternion(), e3 = new THREE.Euler(), va = new THREE.Vector3(), vb = new THREE.Vector3(), ax = new THREE.Vector3(), mat = new THREE.Matrix4(), one = new THREE.Vector3(1, 1, 1);
   const cW = new THREE.Color(S.PAPER), cR = new THREE.Color(S.RED);
 
   let headline = 0; // where the hero text starts, so the letters never touch it
   const place = name => {
     if (name === 'word' && portrait && headline) { const a = 74 / H, b = headline / H - .03, h = Math.max(.12, b - a); return { x: 0, y: (.5 - (a + b) / 2) * viewH, w: .84 * viewW, h: Math.min(h, .5) * viewH }; }
-    const [x, y, w, h] = PLACES[name][portrait ? 'p' : 'l']; return { x: x * viewW, y: (y + (name === 'form' ? st.lift : 0)) * viewH, w: w * viewW, h: h * viewH };
+    const [x, y, w, h] = PLACES[name][portrait ? 'p' : 'l']; return { x: x * viewW, y: (y + (name === 'right' ? st.lift : 0)) * viewH, w: w * viewW, h: h * viewH };
   };
   const poseOf = (stop, o, q, t, out) => {
     const sh = o.sh, r = place(stop.place), s = Math.min(r.w / sh.size[0], r.h / sh.size[1]);
@@ -123,7 +118,7 @@ export function createWorld(canvas, { still = false } = {}) {
     const w = innerWidth, h = Math.max(innerHeight, canvas.clientHeight || 0);
     if (w === W && Math.abs(h - H) < 2) return;
     W = w; H = h; const was = portrait; portrait = W / H < .85;
-    if (was !== portrait) { delete cache.word; delete cache.foot; }
+    if (was !== portrait) { delete cache.word; }
     cam.aspect = W / H; cam.updateProjectionMatrix(); viewH = 2 * Z * Math.tan(cam.fov * Math.PI / 360); viewW = viewH * cam.aspect;
     renderer.setSize(W, H, false); setRatio();
     const c = key.shadow.camera; c.left = -viewW * .62; c.right = viewW * .62; c.top = viewH * .7; c.bottom = -viewH * .7; c.near = 1; c.far = 110; c.updateProjectionMatrix();
@@ -139,28 +134,16 @@ export function createWorld(canvas, { still = false } = {}) {
   const debCol = { red: [hex(S.INK), hex('#a30812')], black: [hex(S.RED), hex(S.IRON)], light: [hex(S.INK), hex(S.RED)] };
 
   // where block i of a shape is right now
-  const L = { s: 1, g: 0, w: 0 };
-  const load = (i, t, o, pose, q, v, qq) => {
-    const a3 = i * 3, a4 = i * 4, r = i * 6;
-    v.set(o.pos[a3], o.pos[a3 + 1], o.pos[a3 + 2]); qq.set(o.q[a4], o.q[a4 + 1], o.q[a4 + 2], o.q[a4 + 3]);
-    let s = pose.s, g = o.g[i], tint = 0;
-    const b = o.bob[i];
-    if (b && !still) { if (b >= 40) { v.z += Math.sin(t * 2.4) * .25; } else if (b >= 10) v.y += Math.max(0, Math.sin(t * 3.2 - (b - 10) * 1.05)) ** 3 * .95; else v.y += Math.sin(t * 1.1 + b * 1.7) * .45; }
-    if (o.k[i] >= 0) { // application wall: placed blocks sit in the D, the rest float round it
-      let u = clamp(st.form * (o.max + 26) - o.k[i], 0, 26) / 26; u = 1 - (1 - u) ** 3; const w = 1 - u;
-      const an = R[r + 1] * 6.28 + t * (.05 + R[r + 2] * .08) * (still ? 0 : 1), rr = 9 + R[r + 3] * 5;
-      v.x += (Math.cos(an) * rr - v.x) * w; v.y += (Math.sin(an) * rr * 1.05 - v.y) * w; v.z += ((R[r + 4] - .5) * 16 - v.z) * w;
-      qs.setFromAxisAngle(ax.set(R[r] - .5, R[r + 1] - .5, R[r + 2] - .5).normalize(), w * (3 + (still ? 0 : t * .4))); qq.multiply(qs);
-      tint = w; s = pose.s; g += u * st.done * .35; v.z += st.done * Math.sin(st.done * 3.14) * 6 * R[r + 5];
-    }
-    v.multiplyScalar(pose.s).applyQuaternion(q); v.x += pose.x; v.y += pose.y; qq.premultiply(q); L.s = s; L.g = g; L.w = tint;
+  const load = (i, o, pose, q, v, qq) => {
+    const a3 = i * 3, a4 = i * 4;
+    v.set(o.pos[a3], o.pos[a3 + 1], o.pos[a3 + 2]).multiplyScalar(pose.s).applyQuaternion(q); v.x += pose.x; v.y += pose.y;
+    qq.set(o.q[a4], o.q[a4 + 1], o.q[a4 + 2], o.q[a4 + 3]).premultiply(q);
   };
 
   function frame(dt, t) {
     const k = still ? 1 : 1 - Math.exp(-dt * 7);
     st.at += (st.to - st.at) * k; if (Math.abs(st.to - st.at) < 1e-4) st.at = st.to;
     if (st.intro < 1) st.intro = Math.min(1, st.intro + dt / 2.1);
-    st.form += (st.formTo - st.form) * (still ? 1 : 1 - Math.exp(-dt * 3.2)); st.done += (st.doneTo - st.done) * (still ? 1 : 1 - Math.exp(-dt * 3));
     ptr.x += (ptr.tx - ptr.x) * k; ptr.y += (ptr.ty - ptr.y) * k; ptr.on += (ptr.ton - ptr.on) * k; st.vel *= Math.exp(-dt * 5);
 
     const i0 = clamp(Math.floor(st.at), 0, stops.length - 1), i1 = Math.min(i0 + 1, stops.length - 1), P = clamp(st.at - i0);
@@ -182,7 +165,7 @@ export function createWorld(canvas, { still = false } = {}) {
       let e = clamp(pp * (1 + spread) - delay * spread); e = first ? 1 - (1 - e) ** 4 : smooth(smooth(e));
       const mid = first ? 0 : Math.sin(Math.PI * e);
 
-      load(i, t, A, pA, qA, va, qa); const s1 = L.s, g1 = L.g, w1 = L.w; load(i, t, C, pB, qB, vb, qb); const s2 = L.s, g2 = L.g, w2 = L.w;
+      load(i, A, pA, qA, va, qa); load(i, C, pB, qB, vb, qb);
       va.lerp(vb, e); qa.slerp(qb, e);
       if (mid > .001) {
         va.x += (R[r + 1] - .5) * mid * viewH * .42; va.y += (R[r + 2] - .5) * mid * viewH * .34; va.z += (.15 + R[r + 3]) * mid * 13;
@@ -192,17 +175,15 @@ export function createWorld(canvas, { still = false } = {}) {
       if (ptr.on > .01) { const dx = va.x - px, dy = va.y - py, f = Math.exp(-(dx * dx + dy * dy) / (rad * rad)) * ptr.on * (1 - mid); va.z += f * 2.6; hot = f; }
       for (const k of shocks) { const dx = va.x - k.x, dy = va.y - k.y, d = Math.hypot(dx, dy), u = (d - k.t * 34) / 2.6, f = Math.exp(-u * u) * (1 - k.t / 1.6) * k.p; va.z += f * 5; hot = Math.max(hot, f); }
 
-      const d1 = s1 * (1 - w1 * .45), d2 = s2 * (1 - w2 * .45);
+      const d1 = pA.s, d2 = pB.s;
       D[a3] = A.dim[a3] * d1 * (1 - e) + C.dim[a3] * d2 * e; D[a3 + 1] = A.dim[a3 + 1] * d1 * (1 - e) + C.dim[a3 + 1] * d2 * e; D[a3 + 2] = A.dim[a3 + 2] * d1 * (1 - e) + C.dim[a3 + 2] * d2 * e;
       mat.compose(va, qa, one).toArray(M, i * 16);
       hot = clamp(hot * 1.15);
-      const f = w1 * (1 - e) + w2 * e, dn = (A.k[i] >= 0 || C.k[i] >= 0) ? st.done * .94 : 0;
       for (let c = 0; c < 3; c++) {
-        let v = A.col[a3 + c] * (1 - e) + C.col[a3 + c] * e; if (f) v *= 1 - f * .9;
-        const red = c ? (c === 1 ? cR.g : cR.b) : cR.r, fl = c ? (c === 1 ? flash.g : flash.b) : flash.r;
-        v += (red - v) * dn; Q[a3 + c] = v + (fl - v) * hot;
+        const v = A.col[a3 + c] * (1 - e) + C.col[a3 + c] * e, fl = c ? (c === 1 ? flash.g : flash.b) : flash.r;
+        Q[a3 + c] = v + (fl - v) * hot;
       }
-      G[i] = g1 * (1 - e) + g2 * e + hot * .25;
+      G[i] = A.g[i] * (1 - e) + C.g[i] * e + hot * .25;
     }
     for (const a of [B.m.instanceMatrix, B.m.instanceColor, B.dim, B.glow]) a.needsUpdate = true;
 
@@ -234,7 +215,6 @@ export function createWorld(canvas, { still = false } = {}) {
     once() { resize(); frame(.016, 2); },
     pointer(x, y, on) { ptr.tx = x / innerWidth * 2 - 1; ptr.ty = 1 - y / innerHeight * 2; ptr.ton = on ? 1 : 0; },
     shock(x, y, p = 1) { if (still) return; shocks.push({ x: (x / innerWidth - .5) * viewW, y: (.5 - y / innerHeight) * viewH, t: 0, p }); if (shocks.length > 4) shocks.shift(); },
-    form(p) { st.formTo = p; }, done() { st.doneTo = 1; const r = place('form'); shocks.push({ x: r.x, y: r.y, t: 0, p: 1.4 }); },
     warm() { stops.forEach(s => shape(s.shape)); },
   };
   const s0 = () => { last = performance.now(); raf = requestAnimationFrame(loop); };
