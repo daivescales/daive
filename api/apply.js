@@ -2,8 +2,8 @@
 // (see supabase/migrations). Reading them needs the owner's Supabase login.
 const URL_ = process.env.SUPABASE_URL || 'https://ihmyudsyktrrkttepryg.supabase.co';
 const KEY = process.env.SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_tXVC08rZStN_XbVjCLnybw_JCGa__y7';
-const ONE_OF = { kind: ['creator', 'brand', 'both'], audience: ['under-5k', '5k-25k', '25k-100k', '100k-plus'], selling: ['selling', 'not-converting', 'not-yet'] };
-const TEXT = { name: [1, 120, 'your name'], email: [5, 200, 'your email'], link: [2, 300, 'one place to find you'], message: [10, 3000, 'what you want to build'] };
+const ONE_OF = { income: ['0', 'under-1k', '1k-5k', '5k-20k', '20k-plus'], goal: ['under-5k', '5k-10k', '10k-50k', '50k-plus'] };
+const TEXT = { first_name: [1, 60, 'your first name'], last_name: [1, 60, 'your last name'], email: [5, 200, 'your email'], handles: [2, 500, 'your social media handles'], why: [10, 2000, 'why you want to work with me'], outcome: [10, 2000, 'what you want to get out of it'] };
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');

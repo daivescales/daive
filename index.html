@@ -72,27 +72,31 @@
   <a class="b logo" href="/" aria-label="Daive, back to the site"><svg viewBox="0 0 7 9" aria-hidden="true"><path d="M0 0h6v1h1v7H6v1H0zM2 2v5h3V2z" fill-rule="evenodd"/></svg><span>Daive</span></a>
   <button type="button" class="b close" id="close" aria-label="Close and go back to the site"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="2.6" fill="none"/></svg></button>
   <form id="form" novalidate>
-    <fieldset data-step="name"><legend>First, what's your name?</legend>
-      <label class="sr" for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" maxlength="120" placeholder="Type your name"></fieldset>
+    <fieldset data-step="name"><legend>First, what's your name?</legend><div class="duo">
+      <div><label for="f-first">First name</label><input id="f-first" name="first_name" autocomplete="given-name" maxlength="60" data-need="I need your first name."></div>
+      <div><label for="f-last">Last name</label><input id="f-last" name="last_name" autocomplete="family-name" maxlength="60" data-need="And your last name."></div></div></fieldset>
     <fieldset data-step="email"><legend>Nice to meet you<span data-first></span>. What's your best email?</legend>
       <label class="sr" for="f-email">Your email</label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="200" placeholder="you@example.com"></fieldset>
-    <fieldset data-step="kind"><legend>Which one are you?</legend><div class="opts">
-      <label><input type="radio" name="kind" value="creator"><span>A creator with an audience</span></label>
-      <label><input type="radio" name="kind" value="brand"><span>A brand that sells physical products</span></label>
-      <label><input type="radio" name="kind" value="both"><span>Both</span></label></div></fieldset>
-    <fieldset data-step="link"><legend>Where can I see your brand?</legend><p class="hint">Your main profile or your website. One is enough.</p>
-      <label class="sr" for="f-link">Link or handle</label><input id="f-link" name="link" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="300" placeholder="@yourname or a link"></fieldset>
-    <fieldset data-step="audience"><legend>How big is your audience?</legend><p class="hint">On your biggest platform.</p><div class="opts">
-      <label><input type="radio" name="audience" value="under-5k"><span>Under 5k</span></label>
-      <label><input type="radio" name="audience" value="5k-25k"><span>5k to 25k</span></label>
-      <label><input type="radio" name="audience" value="25k-100k"><span>25k to 100k</span></label>
-      <label><input type="radio" name="audience" value="100k-plus"><span>100k or more</span></label></div></fieldset>
-    <fieldset data-step="selling"><legend>Do you sell anything right now?</legend><div class="opts">
-      <label><input type="radio" name="selling" value="selling"><span>Yes, and it's selling</span></label>
-      <label><input type="radio" name="selling" value="not-converting"><span>Yes, but not enough people buy</span></label>
-      <label><input type="radio" name="selling" value="not-yet"><span>Not yet</span></label></div></fieldset>
-    <fieldset data-step="message"><legend>Last one. What do you want us to build?</legend><p class="hint">I read this one first, so be specific.</p>
-      <label class="sr" for="f-msg">What you want to build</label><textarea id="f-msg" name="message" rows="3" maxlength="3000" placeholder="My audience keeps asking me for..."></textarea></fieldset>
+    <fieldset data-step="handles"><legend>What are your social media handles?</legend><p class="hint">Fill in the ones you use. One is enough.</p><div class="rows">
+      <div><label for="f-ig">Instagram</label><input id="f-ig" name="Instagram" maxlength="100" placeholder="@yourname"></div>
+      <div><label for="f-tt">TikTok</label><input id="f-tt" name="TikTok" maxlength="100" placeholder="@yourname"></div>
+      <div><label for="f-yt">YouTube</label><input id="f-yt" name="YouTube" maxlength="100" placeholder="@yourname"></div>
+      <div><label for="f-other">Other</label><input id="f-other" name="Other" maxlength="100" placeholder="Any other link"></div></div></fieldset>
+    <fieldset data-step="income"><legend>How much does your brand make a month?</legend><p class="hint">Strictly from your brand. Don't count a job or anything else.</p><div class="opts">
+      <label><input type="radio" name="income" value="0"><span>Nothing yet</span></label>
+      <label><input type="radio" name="income" value="under-1k"><span>Under $1,000</span></label>
+      <label><input type="radio" name="income" value="1k-5k"><span>$1,000 to $5,000</span></label>
+      <label><input type="radio" name="income" value="5k-20k"><span>$5,000 to $20,000</span></label>
+      <label><input type="radio" name="income" value="20k-plus"><span>$20,000 or more</span></label></div></fieldset>
+    <fieldset data-step="goal"><legend>How much do you want to make with me?</legend><p class="hint">Per month.</p><div class="opts">
+      <label><input type="radio" name="goal" value="under-5k"><span>Up to $5,000</span></label>
+      <label><input type="radio" name="goal" value="5k-10k"><span>$5,000 to $10,000</span></label>
+      <label><input type="radio" name="goal" value="10k-50k"><span>$10,000 to $50,000</span></label>
+      <label><input type="radio" name="goal" value="50k-plus"><span>$50,000 or more</span></label></div></fieldset>
+    <fieldset data-step="why"><legend>Why do you want to work with me?</legend>
+      <label class="sr" for="f-why">Why you want to work with me</label><textarea id="f-why" name="why" rows="3" maxlength="2000" placeholder="Type your answer"></textarea></fieldset>
+    <fieldset data-step="outcome"><legend>Last one. What do you want to get out of it?</legend><p class="hint">A product, a new page, more sales. Be specific.</p>
+      <label class="sr" for="f-out">What you want to get out of working with me</label><textarea id="f-out" name="outcome" rows="3" maxlength="2000" placeholder="Type your answer"></textarea></fieldset>
     <div class="trap" aria-hidden="true"><label>Company <input name="company" tabindex="-1" autocomplete="off"></label></div>
   </form>
   <div class="sent" id="sent" tabindex="-1" hidden>
