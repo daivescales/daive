@@ -1,6 +1,6 @@
 # Daive
 
-Personal brand and agency site for Daive. Creator Product Scaling. Live on Vercel; every push to `main` publishes.
+Personal brand and agency site for Daive. Creator Product Scaling. Live at https://daivescales.vercel.app; every push to `main` publishes.
 
 One set of 700 3D blocks builds everything on the page and rebuilds itself as you scroll: the name, a controller, a build-fight tower, a play button, a product box, a crowd, a product page, a staircase, and the wall that goes up as someone fills in the application.
 
