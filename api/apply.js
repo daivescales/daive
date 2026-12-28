@@ -3,7 +3,7 @@
 const URL_ = process.env.SUPABASE_URL || 'https://ihmyudsyktrrkttepryg.supabase.co';
 const KEY = process.env.SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_tXVC08rZStN_XbVjCLnybw_JCGa__y7';
 const ONE_OF = { income: ['0', 'under-1k', '1k-5k', '5k-20k', '20k-plus'], goal: ['under-5k', '5k-10k', '10k-50k', '50k-plus'] };
-const TEXT = { first_name: [1, 60, 'your first name'], last_name: [1, 60, 'your last name'], email: [5, 200, 'your email'], handles: [2, 500, 'your social media handles'], why: [10, 2000, 'why you want to work with me'], outcome: [10, 2000, 'what you want to get out of it'] };
+const TEXT = { first_name: [1, 60, 'your first name'], last_name: [1, 60, 'your last name'], email: [5, 200, 'your email'], handles: [2, 500, 'your social media handles'], why: [10, 2000, 'why you want to work with us'], outcome: [10, 2000, 'what you want to get out of it'] };
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');

@@ -3,108 +3,133 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Daive | Creator Product Scaling</title>
-<meta name="description" content="I'm Daive. I build digital products and product pages for creators and brands, then we scale them together. Apply to work with me.">
-<meta name="theme-color" content="#d40d1a">
+<title>Daive Development | Digital products for creators</title>
+<meta name="description" content="Daive Development designs, builds and scales digital products for creators and brands. Apply to work with us.">
+<meta name="theme-color" content="#0d0c0b">
 <link rel="canonical" href="https://daivescales.vercel.app/">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Daive | Creator Product Scaling">
-<meta property="og:description" content="I build digital products and product pages for creators and brands. Apply to work with me.">
+<meta property="og:site_name" content="Daive Development">
+<meta property="og:title" content="Daive Development">
+<meta property="og:description" content="We design, build and scale digital products for creators and brands. Apply to work with us.">
 <meta property="og:image" content="https://daivescales.vercel.app/og.jpg">
 <meta property="og:url" content="https://daivescales.vercel.app/">
 <meta name="twitter:card" content="summary_large_image">
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js');if(/^\/apply\/?$/.test(location.pathname))document.documentElement.classList.add('direct')</script>
 <link rel="stylesheet" href="/src/style.css">
 </head>
 <body>
 <div id="site">
-  <canvas id="world" aria-hidden="true"></canvas>
-  <header class="nav">
-    <a class="b logo" href="/" aria-label="Daive, home"><svg viewBox="0 0 7 9" aria-hidden="true"><path d="M0 0h6v1h1v7H6v1H0zM2 2v5h3V2z" fill-rule="evenodd"/></svg><span>Daive</span></a>
-    <a class="b go" href="/apply">Apply</a>
+  <header class="nav" id="nav">
+    <a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 4h11a12 12 0 0 1 11.6 9H5zM5 17h22.9A12 12 0 0 1 16 28H5z"/></svg><span>Daive Development</span></a>
+    <nav aria-label="Main"><a href="#work">Work</a><a href="#services">Services</a><a href="#founder">Founder</a></nav>
+    <a class="btn small" href="/apply">Apply</a>
   </header>
 
   <main>
-    <section class="hero" data-shape="word" data-place="word" data-ground="red">
-      <div class="pin">
-        <p class="flat" aria-hidden="true">Daive</p>
-        <div class="hero-row">
-          <h1 data-split>Let's make money with your brand.</h1>
-          <div class="hero-side rise">
-            <p>I'm Daive. I build digital products and product pages for creators and brands, then we scale them together.</p>
-            <a class="btn white" href="/apply">Apply to work with me</a>
-          </div>
+    <section class="hero">
+      <div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="hero-in">
+        <p class="tag">Creator Product Scaling</p>
+        <h1>Your audience is ready for a product.</h1>
+        <p class="lead">Daive Development designs, builds and scales digital products for creators and brands.</p>
+        <a class="btn light" href="/apply">Apply to work with us <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="work" id="work">
+      <a class="case" href="https://saviyeshuapage.vercel.app/" target="_blank" rel="noopener">
+        <div class="shots">
+          <img class="desk" src="/work/savi-desktop.webp" width="1800" height="1125" alt="The Savi Yeshua home page on a computer">
+          <img class="phone" src="/work/savi-phone.webp" width="600" height="1298" alt="The same page on a phone">
+        </div>
+        <div class="case-txt">
+          <h2>Savi Yeshua</h2>
+          <p>A full home for a creator's courses: the site, the checkout, and a members area where buyers watch.</p>
+          <span class="more">Visit the site <span class="arr" aria-hidden="true">→</span></span>
+        </div>
+      </a>
+    </section>
+
+    <section class="services wrap" id="services">
+      <h2 class="reveal">What we do</h2>
+      <ol>
+        <li class="reveal"><h3>Digital products</h3><p>We turn what you already know into something people can buy, like a course, a guide or a members area.</p></li>
+        <li class="reveal"><h3>Product pages</h3><p>We design and build the page that sells it, with checkout and delivery connected.</p></li>
+        <li class="reveal"><h3>Scaling</h3><p>After launch we keep working with you on the offer, the page and the content that sends people to it.</p></li>
+      </ol>
+    </section>
+
+    <section class="founder" id="founder">
+      <div class="wrap">
+        <p class="say reveal">I started a YouTube channel called Booms and learned what a digital product can do for someone with an audience. Now I build them for creators.</p>
+        <div class="sign reveal">
+          <p><b>Daive</b><span>Founder, Daive Development</span></p>
+          <ul>
+            <li><a href="https://www.instagram.com/daivescales/" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://www.youtube.com/@daivescales" target="_blank" rel="noopener">YouTube</a></li>
+            <li><a href="https://www.tiktok.com/@daivescales" target="_blank" rel="noopener">TikTok</a></li>
+            <li><a href="https://x.com/daivescales" target="_blank" rel="noopener">X</a></li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <section class="about" data-shape="controller" data-place="right" data-ground="black">
-      <div class="txt">
-        <h2 data-split>I was a Fortnite kid.</h2>
-        <p class="rise">I spent all those hours trying to go pro, until I realized they could be making me money online.</p>
-        <p class="rise">So I started a YouTube channel called Booms and learned what a digital product can do for someone with an audience. Then I started building them for creators I know. Now it's what I do, and I call it Creator Product Scaling.</p>
-        <div class="with rise">
-          <h3>People I've worked with</h3>
-          <ul>
-            <li><a href="https://saviyeshuapage.vercel.app/" target="_blank" rel="noopener"><b>Savi</b><span>See the site I built</span></a></li>
-            <li><a href="https://www.youtube.com/@boomsontheinternet" target="_blank" rel="noopener"><b>Booms</b><span>My old YouTube channel</span></a></li>
-          </ul>
-        </div>
-        <a class="btn red rise" href="/apply">Apply to work with me</a>
+    <section class="end">
+      <div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="end-in reveal">
+        <h2>Tell us about your brand.</h2>
+        <p class="lead">Seven short questions. Daive reads every application.</p>
+        <a class="btn light" href="/apply">Apply to work with us <span class="arr" aria-hidden="true">→</span></a>
       </div>
-      <footer>
-        <span>Daive</span>
-        <a href="https://www.youtube.com/@daivescales" target="_blank" rel="noopener">YouTube</a>
-        <a href="https://www.instagram.com/daivescales/" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://www.tiktok.com/@daivescales" target="_blank" rel="noopener">TikTok</a>
-        <a href="https://x.com/daivescales" target="_blank" rel="noopener">X</a>
-        <a href="/privacy">Privacy</a>
-      </footer>
+      <footer class="wrap"><span>© 2026 Daive Development</span><a href="/privacy">Privacy</a></footer>
     </section>
   </main>
 </div>
 
-<!-- The questionnaire. One question fills the screen at a time. Also opens straight from /apply -->
-<section id="apply" aria-label="Apply to work with me" hidden>
+<!-- The application. One question fills the screen at a time. Also opens straight from /apply -->
+<section id="apply" aria-label="Apply to work with Daive Development" hidden>
   <div class="bar" aria-hidden="true"></div>
-  <a class="b logo" href="/" aria-label="Daive, back to the site"><svg viewBox="0 0 7 9" aria-hidden="true"><path d="M0 0h6v1h1v7H6v1H0zM2 2v5h3V2z" fill-rule="evenodd"/></svg><span>Daive</span></a>
-  <button type="button" class="b close" id="close" aria-label="Close and go back to the site"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="2.6" fill="none"/></svg></button>
+  <header class="apply-top">
+    <a class="logo" href="/" aria-label="Daive Development, back to the site"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 4h11a12 12 0 0 1 11.6 9H5zM5 17h22.9A12 12 0 0 1 16 28H5z"/></svg><span>Daive Development</span></a>
+    <button type="button" class="round" id="close" aria-label="Close and go back to the site"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+  </header>
   <form id="form" novalidate>
     <fieldset data-step="name"><legend>First, what's your name?</legend><div class="duo">
-      <div><label for="f-first">First name</label><input id="f-first" name="first_name" autocomplete="given-name" maxlength="60" data-need="I need your first name."></div>
-      <div><label for="f-last">Last name</label><input id="f-last" name="last_name" autocomplete="family-name" maxlength="60" data-need="And your last name."></div></div></fieldset>
+      <div><label for="f-first">First name</label><input id="f-first" name="first_name" autocomplete="given-name" maxlength="60" data-need="Please add your first name."></div>
+      <div><label for="f-last">Last name</label><input id="f-last" name="last_name" autocomplete="family-name" maxlength="60" data-need="Please add your last name."></div></div></fieldset>
     <fieldset data-step="email"><legend>Nice to meet you<span data-first></span>. What's your best email?</legend>
       <label class="sr" for="f-email">Your email</label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="200" placeholder="you@example.com"></fieldset>
-    <fieldset data-step="handles"><legend>What are your social media handles?</legend><p class="hint">Fill in the ones you use. One is enough.</p><div class="rows">
-      <div><label for="f-ig">Instagram</label><input id="f-ig" name="Instagram" maxlength="100" placeholder="@yourname"></div>
-      <div><label for="f-tt">TikTok</label><input id="f-tt" name="TikTok" maxlength="100" placeholder="@yourname"></div>
-      <div><label for="f-yt">YouTube</label><input id="f-yt" name="YouTube" maxlength="100" placeholder="@yourname"></div>
-      <div><label for="f-other">Other</label><input id="f-other" name="Other" maxlength="100" placeholder="Any other link"></div></div></fieldset>
-    <fieldset data-step="income"><legend>How much does your brand make a month?</legend><p class="hint">Strictly from your brand. Don't count a job or anything else.</p><div class="opts">
+    <fieldset data-step="handles"><legend>Where can we find you?</legend><p class="hint">Fill in the ones you use. One is enough.</p><div class="rows">
+      <div><label for="f-ig">Instagram</label><input id="f-ig" name="Instagram" maxlength="100" placeholder="@yourname" autocapitalize="none" spellcheck="false"></div>
+      <div><label for="f-tt">TikTok</label><input id="f-tt" name="TikTok" maxlength="100" placeholder="@yourname" autocapitalize="none" spellcheck="false"></div>
+      <div><label for="f-yt">YouTube</label><input id="f-yt" name="YouTube" maxlength="100" placeholder="@yourname" autocapitalize="none" spellcheck="false"></div>
+      <div><label for="f-other">Other</label><input id="f-other" name="Other" maxlength="100" placeholder="Any other link" autocapitalize="none" spellcheck="false"></div></div></fieldset>
+    <fieldset data-step="income"><legend>How much does your brand make a month?</legend><p class="hint">Only what comes from your brand. Leave out a job or anything else.</p><div class="opts">
       <label><input type="radio" name="income" value="0"><span>Nothing yet</span></label>
       <label><input type="radio" name="income" value="under-1k"><span>Under $1,000</span></label>
       <label><input type="radio" name="income" value="1k-5k"><span>$1,000 to $5,000</span></label>
       <label><input type="radio" name="income" value="5k-20k"><span>$5,000 to $20,000</span></label>
       <label><input type="radio" name="income" value="20k-plus"><span>$20,000 or more</span></label></div></fieldset>
-    <fieldset data-step="goal"><legend>How much do you want to make with me?</legend><p class="hint">Per month.</p><div class="opts">
+    <fieldset data-step="goal"><legend>How much do you want to make with us?</legend><p class="hint">Per month.</p><div class="opts">
       <label><input type="radio" name="goal" value="under-5k"><span>Up to $5,000</span></label>
       <label><input type="radio" name="goal" value="5k-10k"><span>$5,000 to $10,000</span></label>
       <label><input type="radio" name="goal" value="10k-50k"><span>$10,000 to $50,000</span></label>
       <label><input type="radio" name="goal" value="50k-plus"><span>$50,000 or more</span></label></div></fieldset>
-    <fieldset data-step="why"><legend>Why do you want to work with me?</legend>
-      <label class="sr" for="f-why">Why you want to work with me</label><textarea id="f-why" name="why" rows="3" maxlength="2000" placeholder="Type your answer"></textarea></fieldset>
+    <fieldset data-step="why"><legend>Why do you want to work with us?</legend>
+      <label class="sr" for="f-why">Why you want to work with us</label><textarea id="f-why" name="why" rows="3" maxlength="2000" placeholder="Type your answer"></textarea></fieldset>
     <fieldset data-step="outcome"><legend>Last one. What do you want to get out of it?</legend><p class="hint">A product, a new page, more sales. Be specific.</p>
-      <label class="sr" for="f-out">What you want to get out of working with me</label><textarea id="f-out" name="outcome" rows="3" maxlength="2000" placeholder="Type your answer"></textarea></fieldset>
+      <label class="sr" for="f-out">What you want to get out of working with us</label><textarea id="f-out" name="outcome" rows="3" maxlength="2000" placeholder="Type your answer"></textarea></fieldset>
     <div class="trap" aria-hidden="true"><label>Company <input name="company" tabindex="-1" autocomplete="off"></label></div>
   </form>
   <div class="sent" id="sent" tabindex="-1" hidden>
     <h2>Got it<span data-first></span>.</h2>
     <p>I read every application myself. If I think we can make something work, I'll email you.</p>
-    <a class="btn white" href="https://www.instagram.com/daivescales/" target="_blank" rel="noopener">Follow @daivescales</a>
+    <p class="by"><b>Daive</b><span>Founder, Daive Development</span></p>
+    <a class="btn" href="https://www.instagram.com/daivescales/" target="_blank" rel="noopener">Follow @daivescales</a>
   </div>
-  <div class="steps-nav"><span class="count" aria-live="polite"></span><button type="button" class="b" id="prev" aria-label="Previous question"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 11l6-6 6 6" stroke="currentColor" stroke-width="2.6" fill="none"/></svg></button><button type="button" class="b" id="skip" aria-label="Next question"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5l6 6 6-6" stroke="currentColor" stroke-width="2.6" fill="none"/></svg></button></div>
+  <div class="steps-nav"><span class="count" aria-live="polite"></span><button type="button" class="round" id="prev" aria-label="Previous question"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 10.5l5-5 5 5"/></svg></button><button type="button" class="round" id="skip" aria-label="Next question"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 5.5l5 5 5-5"/></svg></button></div>
 </section>
 <script type="module" src="/src/main.js"></script>
 </body>

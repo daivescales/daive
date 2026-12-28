@@ -1,12 +1,12 @@
 // A Typeform-style questionnaire: one question at a time.
 // Enter goes on, A B C pick an answer, Escape closes. Answers are sent to /api/apply.
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
-const pick = v => v ? '' : 'Pick the one that fits best.', write = v => v.length >= 10 ? '' : 'Give me a bit more detail than that.';
+const pick = v => v ? '' : 'Pick the one that fits best.', write = v => v.length >= 10 ? '' : 'A little more detail would help.';
 const HANDLES = ['Instagram', 'TikTok', 'YouTube', 'Other'];
 const CHECK = {
   name: (_, step) => [...step.querySelectorAll('[data-need]')].find(e => !e.value.trim())?.dataset.need || '',
-  email: v => !v ? 'I need an email to get back to you.' : EMAIL.test(v) ? '' : "That email doesn't look right.",
-  handles: v => v ? '' : 'Give me at least one, so I can see your brand.',
+  email: v => !v ? 'We need an email to get back to you.' : EMAIL.test(v) ? '' : "That email doesn't look right.",
+  handles: v => v ? '' : 'Add at least one so we can see your brand.',
   income: pick, goal: pick, why: write, outcome: write,
 };
 export function createForm({ still, onClose }) {
@@ -18,11 +18,11 @@ export function createForm({ still, onClose }) {
   const val = k => k === 'handles' ? HANDLES.filter(raw).map(h => `${h}: ${raw(h)}`).join(', ') : raw(k);
   const check = n => CHECK[keys[n]](val(keys[n]), steps[n]);
 
-  bar.append(...steps.map(() => document.createElement('i')));
+  bar.append(document.createElement('i'));
   steps.forEach((s, n) => {
     s.querySelectorAll('.opts label').forEach((l, k) => { const b = document.createElement('kbd'); b.textContent = 'ABCDE'[k]; b.ariaHidden = 'true'; l.querySelector('span').prepend(b); });
     const last = n === steps.length - 1, row = document.createElement('div'); row.className = 'ok';
-    row.innerHTML = `<p class="err" role="alert"></p><button type="submit" class="btn red">${last ? 'Send' : 'OK'}</button>${desk ? `<span class="tip">press <b>Enter</b>${s.querySelector('textarea') ? ', or Shift + Enter for a new line' : ''}</span>` : ''}`;
+    row.innerHTML = `<p class="err" role="alert"></p><button type="submit" class="btn">${last ? 'Send' : 'OK'}</button>${desk ? `<span class="tip">press <b>Enter</b>${s.querySelector('textarea') ? ', or Shift + Enter for a new line' : ''}</span>` : ''}`;
     s.append(row);
   });
   const err = () => steps[i].querySelector('.err'), btn = () => steps[i].querySelector('.btn');
@@ -32,17 +32,17 @@ export function createForm({ still, onClose }) {
     steps.forEach(s => { s.classList.toggle('now', s === now); s.inert = s !== now; s.getAnimations().forEach(a => a.cancel()); });
     if (!still && grab && old !== now) {
       const ease = 'cubic-bezier(.16,1,.3,1)';
-      old.animate([{ visibility: 'visible', opacity: 1, transform: 'none' }, { visibility: 'visible', opacity: 0, transform: `translateY(${-90 * dir}px)` }], { duration: 260, easing: 'ease-in' });
-      now.animate([{ opacity: 0, transform: `translateY(${110 * dir}px)` }, { opacity: 1, transform: 'none' }], { duration: 620, delay: 120, easing: ease, fill: 'backwards' });
+      old.animate([{ visibility: 'visible', opacity: 1, transform: 'none' }, { visibility: 'visible', opacity: 0, transform: `translateY(${-28 * dir}px)` }], { duration: 200, easing: 'ease-in' });
+      now.animate([{ opacity: 0, transform: `translateY(${36 * dir}px)` }, { opacity: 1, transform: 'none' }], { duration: 620, delay: 120, easing: ease, fill: 'backwards' });
     }
     root.scrollTop = 0; err().textContent = ''; paint(); if (grab) focus();
   }
   function paint() {
-    [...bar.children].forEach((b, n) => b.className = n < i || done ? 'full' : n === i ? 'half' : '');
+    bar.firstChild.style.setProperty('--p', done ? 1 : (i + .5) / steps.length);
     count.textContent = `${i + 1} of ${steps.length}`; prev.disabled = i === 0; skip.disabled = i === steps.length - 1;
     const first = val('first_name'); root.querySelectorAll('[data-first]').forEach(e => e.textContent = first ? `, ${first.slice(0, 24)}` : '');
   }
-  function bad(m) { err().textContent = m; const el = [...steps[i].querySelectorAll('[data-need]')].find(e => !e.value.trim()) || steps[i].querySelector('input,textarea'); el.setAttribute('aria-invalid', 'true'); el.focus({ preventScroll: true }); if (!still) btn().animate([{ translate: '0' }, { translate: '-9px' }, { translate: '8px' }, { translate: '-4px' }, { translate: '0' }], 320); }
+  function bad(m) { err().textContent = m; const el = [...steps[i].querySelectorAll('[data-need]')].find(e => !e.value.trim()) || steps[i].querySelector('input,textarea'); el.setAttribute('aria-invalid', 'true'); el.focus({ preventScroll: true }); if (!still) btn().animate([{ translate: '0' }, { translate: '-6px' }, { translate: '5px' }, { translate: '0' }], 260); }
   async function go() {
     if (busy || done) return; const m = check(i); if (m) return bad(m);
     if (i < steps.length - 1) return show(i + 1);
