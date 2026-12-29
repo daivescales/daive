@@ -4,9 +4,9 @@ Agency site for Daive Development. Live at https://daivedevelopment.vercel.app; 
 
 | File | What it is |
 |---|---|
-| `index.html` | All the words, and the seven questions |
+| `index.html` | All the words, the drawings, and the seven questions |
 | `src/style.css` | Colours (top of the file), type, layout |
-| `src/main.js` | Scroll reveals, opening and closing the application |
+| `src/main.js` | Scroll reveals, the founder words lighting up, opening and closing the application |
 | `src/form.js`, `api/apply.js` | The application, and the function that saves it |
 | `supabase/migrations/` | The applications table |
 | `public/creators/` | Creator profile pictures and message screenshots (the comment above "CREATORS" in `index.html` says how to add them) |

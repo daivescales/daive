@@ -38,7 +38,7 @@ export function createForm({ still, onClose }) {
     root.scrollTop = 0; err().textContent = ''; paint(); if (grab) focus();
   }
   function paint() {
-    bar.firstChild.style.setProperty('--p', done ? 1 : (i + .5) / steps.length);
+    root.style.setProperty('--p', done ? 1 : (i + .5) / steps.length);
     count.textContent = `${i + 1} of ${steps.length}`; prev.disabled = i === 0; skip.disabled = i === steps.length - 1;
     const first = val('first_name'); root.querySelectorAll('[data-first]').forEach(e => e.textContent = first ? `, ${first.slice(0, 24)}` : '');
   }
