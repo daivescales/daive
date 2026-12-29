@@ -7,10 +7,9 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); seen.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
 document.querySelectorAll('.reveal').forEach(e => seen.observe(e));
 
-// ---- The top bar turns solid once the opening screen has gone by
-const nav = $('#nav'), hero = $('.hero');
-const paint = () => nav.classList.toggle('solid', scrollY > hero.offsetHeight - nav.offsetHeight);
-addEventListener('scroll', paint, { passive: true }); addEventListener('resize', paint); paint();
+// ---- The top bar gets a hairline once the page has moved
+const nav = $('#nav'), paint = () => nav.classList.toggle('solid', scrollY > 4);
+addEventListener('scroll', paint, { passive: true }); paint();
 
 // ---- The application has its own address, /apply, so it can be linked from a bio
 const site = $('#site'), apply = $('#apply'), form = createForm({ still, onClose: () => close() });

@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Daive Development | Digital products for creators</title>
-<meta name="description" content="Daive Development designs, builds and scales digital products for creators and brands. Apply to work with us.">
-<meta name="theme-color" content="#0d0c0b">
-<link rel="canonical" href="https://daivescales.vercel.app/">
+<meta name="description" content="Daive Development designs, builds and scales digital products for creators. Apply to work with us.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://daivedevelopment.vercel.app/">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Daive Development">
 <meta property="og:title" content="Daive Development">
-<meta property="og:description" content="We design, build and scale digital products for creators and brands. Apply to work with us.">
-<meta property="og:image" content="https://daivescales.vercel.app/og.jpg">
-<meta property="og:url" content="https://daivescales.vercel.app/">
+<meta property="og:description" content="We build digital products for creators. Apply to work with us.">
+<meta property="og:image" content="https://daivedevelopment.vercel.app/og.jpg">
+<meta property="og:url" content="https://daivedevelopment.vercel.app/">
 <meta name="twitter:card" content="summary_large_image">
 <script>document.documentElement.classList.add('js');if(/^\/apply\/?$/.test(location.pathname))document.documentElement.classList.add('direct')</script>
 <link rel="stylesheet" href="/src/style.css">
@@ -22,77 +22,106 @@
 <body>
 <div id="site">
   <header class="nav" id="nav">
-    <a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 4h11a12 12 0 0 1 11.6 9H5zM5 17h22.9A12 12 0 0 1 16 28H5z"/></svg><span>Daive Development</span></a>
-    <nav aria-label="Main"><a href="#work">Work</a><a href="#services">Services</a><a href="#founder">Founder</a></nav>
-    <a class="btn small" href="/apply">Apply</a>
+    <div class="wrap">
+      <a class="logo" href="/"><svg class="mark" viewBox="0 0 56 40" aria-hidden="true"><path d="M0 0h12a20 20 0 0 1 0 40H0zM8 8v24h4a12 12 0 0 0 0-24z"/><path d="M24 0h12a20 20 0 0 1 0 40H24zM32 8v24h4a12 12 0 0 0 0-24z"/></svg><span>Daive Development</span></a>
+      <nav aria-label="Main"><a href="#creators">Creators</a><a href="#services">What we do</a><a href="#process">How it works</a><a href="#founder">About</a></nav>
+      <a class="btn small" href="/apply">Apply</a>
+    </div>
   </header>
 
   <main>
     <section class="hero">
-      <div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="hero-in">
-        <p class="tag">Creator Product Scaling</p>
-        <h1>Your audience is ready for a product.</h1>
-        <p class="lead">Daive Development designs, builds and scales digital products for creators and brands.</p>
-        <a class="btn light" href="/apply">Apply to work with us <span class="arr" aria-hidden="true">→</span></a>
+        <h1>We build digital products for creators.</h1>
+        <p class="lead">Courses, guides and members areas, and the pages that sell them. We design it, build it and help you grow it.</p>
+        <a class="btn" href="/apply">Apply to work with us <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.500 8h11M9 3.500 13.500 8 9 12.500"/></svg></a>
+        <p class="note">Seven short questions. Daive reads every application.</p>
+      </div>
+      <div class="plate" aria-hidden="true"><svg class="mark" viewBox="0 0 56 40" aria-hidden="true"><path d="M0 0h12a20 20 0 0 1 0 40H0zM8 8v24h4a12 12 0 0 0 0-24z"/><path d="M24 0h12a20 20 0 0 1 0 40H24zM32 8v24h4a12 12 0 0 0 0-24z"/></svg></div>
+    </section>
+
+    <!-- CREATORS. Put the pictures in public/creators/, then in each spot swap the comment for the <img> inside it,
+         delete the two <i></i>, and change the name and the line under it. Message pictures can be any height. -->
+    <section class="creators" id="creators">
+      <div class="wrap">
+        <h2 class="reveal">What creators say</h2>
+      </div>
+      <ul class="slots" tabindex="0" aria-label="Messages from creators">
+        <li class="reveal">
+          <div class="who"><span class="pfp"><!-- 1: <img src="/creators/1-pfp.jpg" alt=""> --></span><p><b>Creator name</b><span>Coming soon</span></p></div>
+          <div class="msg"><!-- 1: <img src="/creators/1-message.png" alt="What the message says"> --><i></i><i></i></div>
+        </li>
+        <li class="reveal">
+          <div class="who"><span class="pfp"><!-- 2: <img src="/creators/2-pfp.jpg" alt=""> --></span><p><b>Creator name</b><span>Coming soon</span></p></div>
+          <div class="msg"><!-- 2: <img src="/creators/2-message.png" alt="What the message says"> --><i></i><i></i></div>
+        </li>
+        <li class="reveal">
+          <div class="who"><span class="pfp"><!-- 3: <img src="/creators/3-pfp.jpg" alt=""> --></span><p><b>Creator name</b><span>Coming soon</span></p></div>
+          <div class="msg"><!-- 3: <img src="/creators/3-message.png" alt="What the message says"> --><i></i><i></i></div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="services" id="services">
+      <div class="wrap split">
+        <h2 class="reveal">What we do</h2>
+        <ul>
+          <li class="reveal"><h3>Digital products</h3><p>We turn what you already know into something people can buy, like a course, a guide or a members area.</p></li>
+          <li class="reveal"><h3>Product pages</h3><p>We design and build the page that sells it, with checkout and delivery connected.</p></li>
+          <li class="reveal"><h3>Scaling</h3><p>After launch we keep working with you on the offer, the page and the content that sends people to it.</p></li>
+        </ul>
       </div>
     </section>
 
-    <section class="work" id="work">
-      <a class="case" href="https://saviyeshuapage.vercel.app/" target="_blank" rel="noopener">
-        <div class="shots">
-          <img class="desk" src="/work/savi-desktop.webp" width="1800" height="1125" alt="The Savi Yeshua home page on a computer">
-          <img class="phone" src="/work/savi-phone.webp" width="600" height="1298" alt="The same page on a phone">
-        </div>
-        <div class="case-txt">
-          <h2>Savi Yeshua</h2>
-          <p>A full home for a creator's courses: the site, the checkout, and a members area where buyers watch.</p>
-          <span class="more">Visit the site <span class="arr" aria-hidden="true">→</span></span>
-        </div>
-      </a>
-    </section>
-
-    <section class="services wrap" id="services">
-      <h2 class="reveal">What we do</h2>
-      <ol>
-        <li class="reveal"><h3>Digital products</h3><p>We turn what you already know into something people can buy, like a course, a guide or a members area.</p></li>
-        <li class="reveal"><h3>Product pages</h3><p>We design and build the page that sells it, with checkout and delivery connected.</p></li>
-        <li class="reveal"><h3>Scaling</h3><p>After launch we keep working with you on the offer, the page and the content that sends people to it.</p></li>
-      </ol>
+    <section class="process" id="process">
+      <div class="wrap">
+        <h2 class="reveal">What happens when you apply</h2>
+        <ol class="reveal">
+          <li><h3>You answer seven questions</h3><p>They cover your brand, where it is now and what you want from working together.</p></li>
+          <li><h3>Daive reads it</h3><p>Every application gets read by Daive. If we can make something work, you get an email.</p></li>
+          <li><h3>We plan your product</h3><p>We work out what to build and who it's for with you, before anything gets made.</p></li>
+        </ol>
+      </div>
     </section>
 
     <section class="founder" id="founder">
-      <div class="wrap">
-        <p class="say reveal">I started a YouTube channel called Booms and learned what a digital product can do for someone with an audience. Now I build them for creators.</p>
-        <div class="sign reveal">
+      <div class="wrap split">
+        <div class="who-is reveal">
+          <h2>Who you'll work with</h2>
           <p><b>Daive</b><span>Founder, Daive Development</span></p>
-          <ul>
+        </div>
+        <div>
+          <p class="say reveal">I started a YouTube channel called Booms and learned what a digital product can do for someone with an audience. Now I build them for creators.</p>
+          <div class="sign reveal">
+            <ul>
             <li><a href="https://www.instagram.com/daivescales/" target="_blank" rel="noopener">Instagram</a></li>
             <li><a href="https://www.youtube.com/@daivescales" target="_blank" rel="noopener">YouTube</a></li>
             <li><a href="https://www.tiktok.com/@daivescales" target="_blank" rel="noopener">TikTok</a></li>
             <li><a href="https://x.com/daivescales" target="_blank" rel="noopener">X</a></li>
-          </ul>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="end">
-      <div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="end-in reveal">
-        <h2>Tell us about your brand.</h2>
-        <p class="lead">Seven short questions. Daive reads every application.</p>
-        <a class="btn light" href="/apply">Apply to work with us <span class="arr" aria-hidden="true">→</span></a>
+      <div class="wrap">
+        <div class="reveal">
+          <h2>Tell us about your brand.</h2>
+          <a class="btn light" href="/apply">Apply to work with us <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.500 8h11M9 3.500 13.500 8 9 12.500"/></svg></a>
+        </div>
+        <svg class="mark" viewBox="0 0 56 40" aria-hidden="true"><path d="M0 0h12a20 20 0 0 1 0 40H0zM8 8v24h4a12 12 0 0 0 0-24z"/><path d="M24 0h12a20 20 0 0 1 0 40H24zM32 8v24h4a12 12 0 0 0 0-24z"/></svg>
       </div>
-      <footer class="wrap"><span>© 2026 Daive Development</span><a href="/privacy">Privacy</a></footer>
     </section>
   </main>
+  <footer class="wrap"><a class="logo" href="/" aria-label="Daive Development, back to the top"><svg class="mark" viewBox="0 0 56 40" aria-hidden="true"><path d="M0 0h12a20 20 0 0 1 0 40H0zM8 8v24h4a12 12 0 0 0 0-24z"/><path d="M24 0h12a20 20 0 0 1 0 40H24zM32 8v24h4a12 12 0 0 0 0-24z"/></svg></a><span>© 2026 Daive Development</span><a href="/privacy">Privacy</a></footer>
 </div>
 
 <!-- The application. One question fills the screen at a time. Also opens straight from /apply -->
 <section id="apply" aria-label="Apply to work with Daive Development" hidden>
   <div class="bar" aria-hidden="true"></div>
   <header class="apply-top">
-    <a class="logo" href="/" aria-label="Daive Development, back to the site"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 4h11a12 12 0 0 1 11.6 9H5zM5 17h22.9A12 12 0 0 1 16 28H5z"/></svg><span>Daive Development</span></a>
+    <a class="logo" href="/" aria-label="Daive Development, back to the site"><svg class="mark" viewBox="0 0 56 40" aria-hidden="true"><path d="M0 0h12a20 20 0 0 1 0 40H0zM8 8v24h4a12 12 0 0 0 0-24z"/><path d="M24 0h12a20 20 0 0 1 0 40H24zM32 8v24h4a12 12 0 0 0 0-24z"/></svg><span>Daive Development</span></a>
     <button type="button" class="round" id="close" aria-label="Close and go back to the site"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
   </header>
   <form id="form" novalidate>

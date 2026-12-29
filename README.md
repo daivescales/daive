@@ -1,6 +1,6 @@
 # Daive Development
 
-Agency site for Daive Development. Live at https://daivescales.vercel.app; every push to `main` publishes.
+Agency site for Daive Development. Live at https://daivedevelopment.vercel.app; every push to `main` publishes.
 
 | File | What it is |
 |---|---|
@@ -9,7 +9,7 @@ Agency site for Daive Development. Live at https://daivescales.vercel.app; every
 | `src/main.js` | Scroll reveals, opening and closing the application |
 | `src/form.js`, `api/apply.js` | The application, and the function that saves it |
 | `supabase/migrations/` | The applications table |
-| `public/work/` | Pictures of client work |
+| `public/creators/` | Creator profile pictures and message screenshots (the comment above "CREATORS" in `index.html` says how to add them) |
 
 `/apply` opens the application directly, so it can be linked from a bio.
 
