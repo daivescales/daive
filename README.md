@@ -6,9 +6,10 @@ Agency site for Daive Development. Live at https://daivedevelopment.vercel.app; 
 |---|---|
 | `index.html` | All the words and the seven questions |
 | `src/work.js` | Client work. The "Our work" section appears once there is a project in here; the file says how |
-| `src/parts.js` | The logo and the pictures of the sample coffee course |
+| `src/parts.js` | The logo, the sample course and the sample product page |
 | `src/style.css` | Colours (top of the file), type, layout |
-| `src/main.js` | Animation, the menu, opening and closing the application |
+| `src/main.js` | The menu, the two working samples, opening and closing the application |
+| `public/art/` | The pictures. `art/` has the Blender scripts that made them |
 | `src/form.js`, `api/apply.js` | The application, and the function that saves it |
 | `supabase/setup.sql` | Everything the database needs, in one paste |
 | `google/sheet.gs` | The script that fills the Google Sheet |
